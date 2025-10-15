@@ -35,7 +35,7 @@ SRC	=	my_compute_power_rec.c \
 		my_strncpy.c \
 		my_strstr.c \
 		my_strupcase.c \
-		my_swap.c \
+		my_swap.c 
 
 OBJ		= 	$(SRC:.c=.o)
 
@@ -66,5 +66,11 @@ unit_tests: fclean $(NAME)
 		cd ../../ && $(CC) -o $(TEST) *.c tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
 
 tests_run:	unit_tests
+		cd ../../ && ./unit_tests
+		cd ../../ && gcovr
+
+auto_tests: $(NAME)
+		cd ../../ && rm -f unit_tests || rm -f *.gcda || rm -f unit_tests *.gcno
+		cd ../../ && $(CC) -o $(TEST) *.c tests/test_my_printf.c lib/libmy.a --coverage -lcriterion	
 		cd ../../ && ./unit_tests
 		cd ../../ && gcovr

@@ -41,7 +41,7 @@ OBJ		= 	$(SRC:.c=.o)
 
 NAME	=	libmy.a
 
-CC 		= 	clang
+CC 		= 	gcc
 
 TEST 	=	unit_tests
 
@@ -67,3 +67,4 @@ unit_tests: fclean $(NAME)
 
 tests_run:	unit_tests
 		cd ../../ && ./unit_tests
+		cd ../../ && gcovr

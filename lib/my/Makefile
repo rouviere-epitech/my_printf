@@ -43,7 +43,7 @@ NAME	=	libmy.a
 
 CC 		= 	clang
 
-TEST 	=	unit_tests.c
+TEST 	=	unit_tests
 
 all:	$(NAME)
 
@@ -63,4 +63,6 @@ re: 		fclean all
 
 unit_tests: fclean $(NAME)
 		cd ../../ && $(CC) -o $(TEST) *.c tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
-tests_run:
+
+tests_run:	unit_tests
+		cd ../../ && ./unit_tests

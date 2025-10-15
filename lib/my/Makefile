@@ -62,6 +62,5 @@ fclean:		clean
 re: 		fclean all
 
 unit_tests: fclean $(NAME)
-		cd ../../
-		$(CC) -o $(TEST) tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
+		cd ../../ && $(CC) -o $(TEST) *.c tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
 tests_run:

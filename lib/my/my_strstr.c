@@ -6,21 +6,21 @@
 */
 #include <stdio.h>
 #include "my.h"
-char *my_strstr(char *str, char const *to_find)
-{
-    int i = 0;
-    if (my_strlen(to_find) == 0)
-    {
-        return 0;
-    }
-    for (int move = 0; move < my_strlen(str); move++)
-    {
-        if (str[move] == to_find[i])
-        {
-            printf("%d\n ",  move);
-            my_putchar(str[move]);
-            i++;
-        }
-    }
-    return;
-}
+// char *my_strstr(char *str, char const *to_find)
+// {
+//     int i = 0;
+//     if (my_strlen(to_find) == 0)
+//     {
+//         return 0;
+//     }
+//     for (int move = 0; move < my_strlen(str); move++)
+//     {
+//         if (str[move] == to_find[i])
+//         {
+//             printf("%d\n ",  move);
+//             my_putchar(str[move]);
+//             i++;
+//         }
+//     }
+//     return i;
+// }

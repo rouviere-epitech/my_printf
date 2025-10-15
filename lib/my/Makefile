@@ -37,11 +37,13 @@ SRC	=	my_compute_power_rec.c \
 		my_strupcase.c \
 		my_swap.c \
 
-OBJ	= 	$(SRC:.c=.o)
+OBJ		= 	$(SRC:.c=.o)
 
 NAME	=	libmy.a
 
-CC = clang
+CC 		= 	clang
+
+TEST 	=	unit_tests.c
 
 all:	$(NAME)
 
@@ -52,3 +54,14 @@ $(NAME):	$(OBJ)
 
 clean:
 		rm -f $(OBJ)
+
+fclean:		clean
+		rm $(NAME)
+		rm ./../$(NAME)
+
+re: 		fclean all
+
+unit_tests: fclean $(NAME)
+		cd ../../
+		$(CC) -o $(TEST) tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
+tests_run:

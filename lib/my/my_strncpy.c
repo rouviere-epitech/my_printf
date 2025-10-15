@@ -5,7 +5,7 @@
 ** task06 of day05
 */
 #include <unistd.h>
-int *my_strncpy(char *dest, char const *src, int n)
+char *my_strncpy(char *dest, char const *src, int n)
 {
     char *save = dest;
 

@@ -22,10 +22,5 @@ char *my_strstr(char *str, char const *to_find)
             i++;
         }
     }
-}
-int main(void)
-{
-    char str[] = "Comment ca va tous le monde";
-    char const to_find[] = "va ta";
-    printf("%s\n", my_strstr(str, to_find));
+    return;
 }

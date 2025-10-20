@@ -143,7 +143,7 @@ Test(test_sign_neg, simple_string, .init = redirect_all_std)
 {
     int $u = -43951789;
 
-    my_printf("%%+d = '%+d'\n", $u); 
+    my_printf("%%+d = '%+d'\n", $u);
     cr_assert_stdout_eq_str("%+d = '-43951789'\n");
 }
 
@@ -151,7 +151,7 @@ Test(test_chaine_standard, simple_string, .init = redirect_all_std)
 {
     char *$s = "monkey";
 
-    my_printf("[%s]\n",        $s); 
+    my_printf("[%s]\n", $s);
     cr_assert_stdout_eq_str("[monkey]\n");
 }
 
@@ -159,7 +159,7 @@ Test(test_just_right_space, simple_string, .init = redirect_all_std)
 {
     char *$s = "monkey";
 
-    my_printf("[%10s]\n",      $s); 
+    my_printf("[%10s]\n", $s);
     cr_assert_stdout_eq_str("[    monkey]\n");
 }
 
@@ -167,7 +167,7 @@ Test(test_just_left_space, simple_string, .init = redirect_all_std)
 {
     char *$s = "monkey";
 
-    my_printf("[%010s]\n",     $s);
+    my_printf("[%010s]\n", $s);
     cr_assert_stdout_eq_str("[0000monkey]\n");
 }
 
@@ -175,7 +175,7 @@ Test(test_use_hash, simple_string, .init = redirect_all_std)
 {
     char *$s = "monkey";
 
-    my_printf("[%'#10s]\n",    $s);
+    my_printf("[%'#10s]\n", $s);
     cr_assert_stdout_eq_str("[####monkey]\n");
 }
 
@@ -191,7 +191,7 @@ Test(test_just_right_arg, simple_string, .init = redirect_all_std)
 {
     char *$t = "many monkeys";
 
-    my_printf("[%10.9s]\n",    $t);
+    my_printf("[%10.9s]\n", $t);
     cr_assert_stdout_eq_str("[ many monk]\n");
 }
 
@@ -199,6 +199,6 @@ Test(test_just_left_arg, simple_string, .init = redirect_all_std)
 {
     char *$t = "many monkeys";
 
-    my_printf("[%-10.9s]\n",    $t);
+    my_printf("[%-10.9s]\n", $t);
     cr_assert_stdout_eq_str("[many monk ]\n");
 }

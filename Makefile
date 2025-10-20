@@ -61,8 +61,7 @@ fclean:		clean
 		rm lib/my/$(NAME)
 		rm lib/$(NAME)
 
-re: 		fclean
-			all
+re: 		fclean all
 
 unit_tests: fclean $(NAME)
 		rm -f unit_tests || rm -f *.gcda || rm -f unit_tests *.gcno
@@ -81,3 +80,6 @@ mr_clean:
 		find -name "*.gcda" -delete
 		find -name "a.out" -delete
 		find -name "unit_tests" -delete
+
+debug:
+	$(CC) -g3 $(SRC) my_printf.c

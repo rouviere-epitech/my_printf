@@ -6,7 +6,6 @@
 */
 #include <stdio.h>
 #include <stdarg.h>
-#include <stdio.h>
 #include "include/my.h"
 
 void type(const char *format, int i, va_list list)
@@ -19,22 +18,10 @@ void type(const char *format, int i, va_list list)
         my_putstr(va_arg(list, char *));
     if (format[i + 1] == 'd')
         my_put_nbr(va_arg(list, int));
-}
-
-void verif_pourcent(const char *format, int i)
-{
-    if (format[i - 1] == ' ')
+    if (format[i + 1] == 'e')
+        my_science_number(va_arg(list, int));
+    if (format[i + 1] == '%')
         my_putchar('%');
-    if (format[i + 2] == ' ') {
-        my_putchar('%');
-        my_putchar(' ');
-    }
-}
-
-void verif(const char *format, int i)
-{
-    if (format[i] == '%' && format[i + 1] == '%')
-        verif_pourcent(format, i);
 }
 
 int my_printf(const char *format, ...)
@@ -43,12 +30,27 @@ int my_printf(const char *format, ...)
 
     va_start(list, format);
     for (int i = 0; format[i] != '\0'; i++) {
-        if (format[i] == '%' || format[i - 1] == '%') {
+        if (format[i] == '%') {
             type(format, i, list);
-        } else
+            i++;
+        } else {
             my_putchar(format[i]);
-        verif(format, i);
+        }
     }
     va_end(list);
     return 0;
 }
+
+
+/* int main(void)
+{
+    int n = 43951789;
+
+    my_printf("%e", n);
+    //printf("4.3951789e+07");
+    //printf("\n");
+    //printf("%e\n", n);
+    return 0;
+}
+
+ */

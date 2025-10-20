@@ -63,24 +63,24 @@ Test(test_ASCII, simple_string, .init = redirect_all_std)
 {
     int $c = 65;
 
-    my_printf("%%c = '%c'\n", $c);
-    cr_assert_stdout_eq_str("A");
+    my_printf("%%c = '%c'", $c);
+    cr_assert_stdout_eq_str("%c = 'A'");
 }
 
 Test(test_entier, simple_string, .init = redirect_all_std)
 {
     int $n = 43951789;
 
-    my_printf("%%d = '%d'\n", $n);
-    cr_assert_stdout_eq_str("%d = '43951789'\n");
+    my_printf("%%d = '%d'", $n);
+    cr_assert_stdout_eq_str("%d = '43951789'");
 }
 
 Test(test_notation_sci, simple_string, .init = redirect_all_std)
 {
-    int $n = 43951789;
+    int n = 43951789;
 
-    my_printf("%%e = '%e'\n", $n);
-    cr_assert_stdout_eq_str("%e = '4.39518e+7'\n");
+    my_printf("%e", n);
+    cr_assert_stdout_eq_str("4.3951789e+07");
 }
 
 Test(test_rep_entier_pos, simple_string, .init = redirect_all_std)

@@ -4,15 +4,8 @@
 ** File description:
 ** task06 of day05
 */
-int my_strlen(char const *str)
-{
-    int size = 0;
 
-    for (int x = 0; str[x] != '\0'; x++){
-        size++;
-    }
-    return (size);
-}
+#include "my.h"
 
 char *my_revstr(char *str)
 {

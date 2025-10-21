@@ -38,7 +38,8 @@ SRC	=	lib/my/my_compute_power_rec.c \
 		lib/my/my_swap.c \
 		lib/my/my_int_to_str.c \
 		lib/my/my_science_number.c \
-		lib/my/pourcent_f.c
+		lib/my/pourcent_f.c \
+		lib/my/my_float_to_int.c
 
 OBJ		= 	$(SRC:.c=.o)
 

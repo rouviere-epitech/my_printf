@@ -19,7 +19,9 @@ void type(const char *format, int i, va_list list)
     if (format[i + 1] == 'd')
         my_put_nbr(va_arg(list, int));
     if (format[i + 1] == 'e')
-        my_science_number(va_arg(list, int));
+        my_science_number(va_arg(list, double));
+    if (format[i + 1] == 'f')
+        pourcent_f(va_arg(list, double));
     if (format[i + 1] == '%')
         my_putchar('%');
 }
@@ -42,15 +44,32 @@ int my_printf(const char *format, ...)
 }
 
 
-/* int main(void)
-{
-    int n = 43951789;
+// int main(void)
+// {
+//     double a = 1;
+//     double b = 12;
+//     double c = 123;
+//     double d = 1234;
+//     double e = 12345;
+//     double f = 12.3;
+//     double g = 12.3456;
+//     double h = 12.345678;
 
-    my_printf("%e", n);
-    //printf("4.3951789e+07");
-    //printf("\n");
-    //printf("%e\n", n);
-    return 0;
-}
-
- */
+//     my_printf("%f\n", a);
+//     my_printf("%f\n", b);
+//     my_printf("%f\n", c);
+//     my_printf("%f\n", d);
+//     my_printf("%f\n", e);
+//     my_printf("%f\n", f);
+//     my_printf("%f\n", g);
+//     my_printf("%f\n", h);
+//     printf("\n%f\n", a);
+//     printf("%f\n", b);
+//     printf("%f\n", c);
+//     printf("%f\n", d);
+//     printf("%f\n", e);
+//     printf("%f\n", f);
+//     printf("%f\n", g);
+//     printf("%f\n", h);
+//     return 0;
+// }

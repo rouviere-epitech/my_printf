@@ -77,10 +77,10 @@ Test(test_entier, simple_string, .init = redirect_all_std)
 
 Test(test_notation_sci, simple_string, .init = redirect_all_std)
 {
-    int n = 43951789;
+    double n = 43951789;
 
-    my_printf("%e", n);
-    cr_assert_stdout_eq_str("4.3951789e+07");
+    my_printf("%%e = '%e'", n);
+    cr_assert_stdout_eq_str("%e = '4.3951789e+07'");
 }
 
 Test(test_rep_entier_pos, simple_string, .init = redirect_all_std)
@@ -101,10 +101,10 @@ Test(test_rep_entier_neg, simple_string, .init = redirect_all_std)
 
 Test(test_rep_float, simple_string, .init = redirect_all_std)
 {
-    int $n = 43951789;
+    double n = 12.345678;
 
-    my_printf("%%f = '%f'\n", $n);
-    cr_assert_stdout_eq_str("%f = '43951789.000000'\n");
+    my_printf("%%f = '%f'\n", n);
+    cr_assert_stdout_eq_str("%f = '12.345678'\n");
 }
 
 Test(test_octal, simple_string, .init = redirect_all_std)

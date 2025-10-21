@@ -37,13 +37,14 @@ SRC	=	lib/my/my_compute_power_rec.c \
 		lib/my/my_strupcase.c \
 		lib/my/my_swap.c \
 		lib/my/my_int_to_str.c \
-		lib/my/my_science_number.c
+		lib/my/my_science_number.c \
+		lib/my/pourcent_f.c
 
 OBJ		= 	$(SRC:.c=.o)
 
 NAME	=	libmy.a
 
-CC 		= 	gcc
+CC 		= 	gcc -g3
 
 TEST 	=	unit_tests
 
@@ -82,4 +83,4 @@ mr_clean:
 		find -name "unit_tests" -delete
 
 debug:
-	$(CC) -g3 $(SRC) my_printf.c
+	$(CC) $(SRC) my_printf.c

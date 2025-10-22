@@ -8,13 +8,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int wheres_my_dot(double entry)
+int where_is_my_dot(double entry)
 {
     int i = 0;
     int bfr_dot = entry;
     char *str3 = malloc(64);
 
-    for (int i = 0; i < 64; str3[i] = 0)
+    for (int i = 0; i < 63; str3[i] = '\0')
         i = i + 1;
     my_int_to_str(bfr_dot, str3, &i);
     bfr_dot = my_strlen(str3);
@@ -37,13 +37,14 @@ int does_it_start_by_a_zero(double entry)
 
 char *rmv_unwanted(double entry, char *str2)
 {
-    char *str_clean = malloc(64);
+    char *str_clean = malloc(sizeof(char *) * 100);
     int z = 0;
     int v = entry;
     int a = my_strlen(str2);
 
-    for (int i = 0; i < 64; str_clean[i] = 0)
+    for (int i = 0; i < 63; str_clean[i] = '\0') {
         i = i + 1;
+    }
     while (str2[a] == '9' && str2[a - 1] == '9') {
         a--;
     }
@@ -58,8 +59,12 @@ char *rmv_unwanted(double entry, char *str2)
     return str_clean;
 }
 
-static int start_and_middle(int entry, char *str2)
+static int start_and_middle(int entry, double n, char *str2)
 {
+    int x = entry;
+    int normal = n * 10;
+    int top = n * 100000000;
+
     for (int w = 0; str2[w]; w++) {
         if (str2[w] == '-')
             w++;
@@ -70,6 +75,8 @@ static int start_and_middle(int entry, char *str2)
         if (w == 0) {
             my_putchar('.');
         }
+        if (x == 0)
+            my_putchar('0');
     }
     my_putchar('e');
     return 0;
@@ -80,7 +87,7 @@ static int verif_print_pos(double entry, char *str2)
     int bfr_dot = entry;
     int po = 0;
 
-    po = wheres_my_dot(entry);
+    po = where_is_my_dot(entry);
     if (entry > 0) {
         my_putchar('0');
         my_put_nbr(po - 1);
@@ -116,18 +123,8 @@ static int verif_print_neg(double entry, char *str2)
     return 0;
 }
 
-static int my_science_number_part1(double entry, int i, int pos_or_neg)
+static int mas_o_menos(double entry, int pos_or_neg, char *str2)
 {
-    char *str2 = malloc(64);
-    int new_int = my_float_to_int(entry);
-
-    if (pos_or_neg <= 0)
-        pos_or_neg = pos_or_neg * -1;
-    my_int_to_str(new_int, str2, &i);
-    if (entry < 0)
-        my_putchar('-');
-    str2 = rmv_unwanted(new_int, str2);
-    start_and_middle(new_int, str2);
     if (pos_or_neg <= 0) {
         my_putchar('-');
         verif_print_neg(entry, str2);
@@ -139,15 +136,34 @@ static int my_science_number_part1(double entry, int i, int pos_or_neg)
     return 0;
 }
 
+static int my_science_number_part1(double entry, int pos_or_neg)
+{
+    char *str2 = malloc(64);
+    int new_int = my_float_to_int(entry);
+    int i = 0;
+
+    for (int i = 0; i < 63; str2[i] = '\0')
+        i = i + 1;
+    if (pos_or_neg <= 0)
+        pos_or_neg = pos_or_neg * -1;
+    my_int_to_str(new_int, str2, &i);
+    if (entry < 0)
+        my_putchar('-');
+    str2 = rmv_unwanted(new_int, str2);
+    start_and_middle(new_int, entry, str2);
+    mas_o_menos(entry, pos_or_neg, str2);
+    free(str2);
+    return 0;
+}
+
 int my_science_number_part2(double entry)
 {
     char *str2 = malloc(64);
     char *str_clean = malloc(64);
     int new_int = my_float_to_int(entry);
-    int i = 0;
     int pos_or_neg = entry;
 
-    for (int j= 0; j < 64; str2[j] = 0)
+    for (int j= 0; j < 63; str2[j] = '\0')
         j = j + 1;
     if (entry == 0){
         my_putstr("0.000000e+00");
@@ -157,7 +173,7 @@ int my_science_number_part2(double entry)
         my_putstr("0.000000e+00");
         return 0;
     }
-    my_science_number_part1(entry, i, pos_or_neg);
+    my_science_number_part1(entry, pos_or_neg);
     free(str2);
     free(str_clean);
     return 0;

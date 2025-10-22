@@ -162,11 +162,3 @@ int my_science_number_part2(double entry)
     free(str_clean);
     return 0;
 }
-
-int main(void)
-{
-    double n = -30000.99895;
-
-    my_science_number_part2(n);
-    return 0;
-}

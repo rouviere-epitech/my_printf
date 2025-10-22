@@ -176,5 +176,5 @@ int my_science_number_part2(double entry)
     my_science_number_part1(entry, pos_or_neg);
     free(str2);
     free(str_clean);
-    return 0;
+    return;
 }

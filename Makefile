@@ -13,6 +13,7 @@ SRC	=	lib/my/my_compute_power_rec.c \
 		lib/my/my_is_prime.c \
 		lib/my/my_putchar.c \
 		lib/my/my_put_nbr.c \
+		lib/my/my_put_hex.c \
 		lib/my/my_putstr.c \
 		lib/my/my_revstr.c \
 		lib/my/my_showmem.c \
@@ -39,7 +40,8 @@ SRC	=	lib/my/my_compute_power_rec.c \
 		lib/my/my_int_to_str.c \
 		lib/my/my_science_number.c \
 		lib/my/pourcent_f.c \
-		lib/my/my_float_to_int.c
+		lib/my/my_float_to_int.c \
+		lib/my/my_put_hex.c
 
 OBJ		= 	$(SRC:.c=.o)
 

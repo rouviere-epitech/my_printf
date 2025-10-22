@@ -42,5 +42,4 @@ char *my_int_to_str(int n, char *str2, int *i);
 int my_science_number(double n);
 int pourcent_f(double n);
 unsigned int my_float_to_int(double x);
-int my_put_hex(int nb);
 #endif /* MY */

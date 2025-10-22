@@ -38,8 +38,9 @@ int my_showmem(char const *str, int size);
 char *my_strcat(char *dest, char const *src);
 char *my_strncat(char *dest, char const *src, int nb);
 int my_printf(const char *format, ...);
-char *my_int_to_str(int n, char *str2, int i);
+char *my_int_to_str(int n, char *str2, int *i);
 int my_science_number(double n);
 int pourcent_f(double n);
 unsigned int my_float_to_int(double x);
+int my_put_hex(int nb);
 #endif /* MY */

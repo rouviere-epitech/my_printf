@@ -13,7 +13,6 @@ char *my_dec_to_str(int n, char *str3, int index)
 {
     if (n < 0)
         n = -n;
-        // printf("rthyjhgfdfgh %i", n);
     if (n >= 10) {
         my_dec_to_str(n / 10, str3, index - 1);
     }
@@ -72,12 +71,7 @@ void body(char *left_string, char *right_string, int negative, int nb)
     right_string[6] = '\0';
     if (nb > 0) {
         my_dec_to_str(nb, right_string, 5);
-        // printf("\n right = %s\n", right_string);
     }
-    // if (negative == 1) {
-    //     my_dec_to_str(nb, right_string, 5);
-    //     printf("\n right = %s\n", right_string);
-    // }
     for (int c = 0; c < 6; c++) {
         my_putchar(right_string[c]);
     }
@@ -98,16 +92,12 @@ int pourcent_f(double n)
     temp = n;
     if (temp < 0)
         decimal_part = -n - temp;
-    else 
+    else
         decimal_part = n - temp;
-    // printf("before : %f\n", (int)decimal_part);
-    if (decimal_part < 0 )
+    if (decimal_part < 0)
         decimal_part = -decimal_part;
-    // printf("after : %f\n", (int)decimal_part);
     nb = (decimal_part * 1000000);
-    // printf("during : %f\n", nb);
     negative = head(left_string, right_string, n, temp, decimal_part);
-    // printf("\nmao : %i\n", nb);
     body(left_string, right_string, negative, nb);
     count = my_strlen(left_string) + negative;
     count += my_strlen(right_string);

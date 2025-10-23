@@ -195,13 +195,13 @@ Test(test_notation_sci8, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("%e = '3.e+00'");
 }
 
-// Test(test_notation_sci9, simple_string, .init = redirect_all_std)
-// {
-//     double n = 0;
+Test(test_notation_sci9, simple_string, .init = redirect_all_std)
+{
+    double n = 0;
 
-//     my_printf("%%e = '%e'", n);
-//     cr_assert_stdout_eq_str("%e = '0.000000e+00'");
-// }
+    my_printf("%%e = '%e'", n);
+    cr_assert_stdout_eq_str("%e = '0.000000e+00'");
+}
 
 Test(test_rep_entier_pos, simple_string, .init = redirect_all_std)
 {
@@ -251,7 +251,7 @@ Test(test_hex_min2, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("29EA6AD7");
 }
 
-/*
+
 Test(test_rep_float1, simple_string, .init = redirect_all_std)
 {
     double n = 1;
@@ -300,14 +300,14 @@ Test(test_rep_float6, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("%f = '12.345678'\n");
 }
 
-Test(test_rep_float7, simple_string, .init = redirect_all_std)
-{
-    double n = -12.345678;
+// Test(test_rep_float7, simple_string, .init = redirect_all_std)
+// {
+//     double n = -12.345678;
 
-    my_printf("%%f = '%f'\n", n);
-    cr_assert_stdout_eq_str("%f = '-12.345678'\n");
-}
-*/
+//     my_printf("%%f = '%f'\n", n);
+//     cr_assert_stdout_eq_str("%f = '-12.345678'\n");
+// }
+
 
 Test(test_temp1, simple_string, .init = redirect_all_std)
 {
@@ -363,13 +363,13 @@ Test(test_temp9, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("% 435 6\n");
 }
 
-// Test(test_temp10, simple_string, .init = redirect_all_std)
-// {
-//     double n = 12.345678;
+Test(test_temp10, simple_string, .init = redirect_all_std)
+{
+    double n = 12.345678;
 
-//     my_printf("%d\n", my_printf("%f ", n));
-//     cr_assert_stdout_eq_str("12.345678 10\n");
-// }
+    my_printf("%d\n", my_printf("%f ", n));
+    cr_assert_stdout_eq_str("12.345678 10\n");
+}
 
 Test(test_temp11, simple_string, .init = redirect_all_std)
 {
@@ -395,21 +395,21 @@ Test(test_octal2, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("247523255 10\n");
 }
 
-// Test(test_temp12, simple_string, .init = redirect_all_std)
-// {
-//     double n = 1234;
+Test(test_temp12, simple_string, .init = redirect_all_std)
+{
+    double n = 1234;
 
-//     my_printf("%d\n", my_printf("%f ", n));
-//     cr_assert_stdout_eq_str("1234.000000 12\n");
-// }
+    my_printf("%d\n", my_printf("%f ", n));
+    cr_assert_stdout_eq_str("1234.000000 12\n");
+}
 
-// Test(test_temp13, simple_string, .init = redirect_all_std)
-// {
-//     double n = 34.347;
+Test(test_temp13, simple_string, .init = redirect_all_std)
+{
+    double n = 34.347;
 
-//     my_printf("%d\n", my_printf("%f ", n));
-//     cr_assert_stdout_eq_str("34.347000 10\n");
-// }
+    my_printf("%d\n", my_printf("%f ", n));
+    cr_assert_stdout_eq_str("34.347000 10\n");
+}
 
 // Test(test_temp14, simple_string, .init = redirect_all_std)
 // {
@@ -419,13 +419,13 @@ Test(test_octal2, simple_string, .init = redirect_all_std)
 //     cr_assert_stdout_eq_str("-34.347000");
 // }
 
-// Test(test_octal, simple_string, .init = redirect_all_std)
-// {
-//     int $n = 43951789;
+Test(test_octal3, simple_string, .init = redirect_all_std)
+{
+    int $n = 43951789;
 
-//     my_printf("%%o = '%o'\n", $n);
-//     cr_assert_stdout_eq_str("%o = '247523255'\n");
-// }
+    my_printf("%%o = '%o'\n", $n);
+    cr_assert_stdout_eq_str("%o = '247523255'\n");
+}
 
 // Test(test_sign_pos, simple_string, .init = redirect_all_std)
 // {

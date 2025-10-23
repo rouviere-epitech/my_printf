@@ -11,8 +11,6 @@
 
 char *my_dec_to_str(int n, char *str3, int index)
 {
-    if (n < 0)
-        n = -n;
     if (n >= 10) {
         my_dec_to_str(n / 10, str3, index - 1);
     }
@@ -20,21 +18,16 @@ char *my_dec_to_str(int n, char *str3, int index)
     return str3;
 }
 
-static void fill_int_str(int n, char *str, int *pos, double dec)
+static void fill_int_str(int n, char *str, int *pos)
 {
-    if (n < 0){
-        n = -n;
-        if (dec != 0)
-            n += 1;
-    }
     if (n >= 10) {
-        fill_int_str(n / 10, str, pos, dec);
+        fill_int_str(n / 10, str, pos);
     }
     str[*pos] = ((n % 10) + '0');
     (*pos)++;
 }
 
-int head(char *left_string, char *right_string, double n, int temp, double dec)
+int head(char *left_string, char *right_string, double n, int temp)
 {
     int pos = 0;
     int negative = 0;
@@ -43,16 +36,11 @@ int head(char *left_string, char *right_string, double n, int temp, double dec)
         left_string[i] = '\0';
         right_string[i] = '\0';
     }
-    if (n < 0) {
-        negative = 1;
-        n = -n;
-    }
     if (temp == 0) {
         left_string[0] = '0';
         left_string[1] = '\0';
     } else {
-        fill_int_str(temp, left_string, &pos, dec);
-        printf("\ntest = %s\n\n", left_string);
+        fill_int_str(temp, left_string, &pos);
         left_string[pos] = '\0';
     }
     return negative;
@@ -60,8 +48,6 @@ int head(char *left_string, char *right_string, double n, int temp, double dec)
 
 void body(char *left_string, char *right_string, int negative, int nb)
 {
-    if (negative)
-        my_putchar('-');
     for (int m = 0; left_string[m] != '\0'; m++) {
         my_putchar(left_string[m]);
     }
@@ -69,9 +55,7 @@ void body(char *left_string, char *right_string, int negative, int nb)
     for (int p = 0; p < 6; p++)
         right_string[p] = '0';
     right_string[6] = '\0';
-    if (nb > 0) {
-        my_dec_to_str(nb, right_string, 5);
-    }
+    my_dec_to_str(nb, right_string, 5);
     for (int c = 0; c < 6; c++) {
         my_putchar(right_string[c]);
     }
@@ -90,14 +74,9 @@ int pourcent_f(double n)
 
     n += 0.0000005;
     temp = n;
-    if (temp < 0)
-        decimal_part = -n - temp;
-    else
-        decimal_part = n - temp;
-    if (decimal_part < 0)
-        decimal_part = -decimal_part;
+    decimal_part = n - temp;
     nb = (decimal_part * 1000000);
-    negative = head(left_string, right_string, n, temp, decimal_part);
+    negative = head(left_string, right_string, n, temp);
     body(left_string, right_string, negative, nb);
     count = my_strlen(left_string) + negative;
     count += my_strlen(right_string);
@@ -105,31 +84,3 @@ int pourcent_f(double n)
     free(right_string);
     return count + 1;
 }
-
-// int main(void)
-// {
-//     double n = -3458;
-//     double a = 34567;
-//     double t = 34567.5678;
-//     double r = -56789.4567;
-
-//     printf("\nattendu : %f\n", n);
-//     printf("\nrésultat : \n");
-//     pourcent_f(n);
-//     printf("\n\n%s\n\n", "-------------------------------------");
-//     printf("attendu : %f\n", a);
-//     printf("\nrésultat : \n");
-//     pourcent_f(a);
-//     printf("\n");
-//     printf("\n\n%s\n\n", "-------------------------------------");
-//     printf("attendu : %f\n", t);
-//     printf("\nrésultat : \n");
-//     pourcent_f(t);
-//     printf("\n");
-//     printf("\n\n%s\n\n", "-------------------------------------");
-//     printf("attendu : %f\n", r);
-//     printf("\nrésultat : \n");
-//     pourcent_f(r);
-//     printf("\n\n");
-//     return 0;
-// }

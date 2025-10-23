@@ -9,13 +9,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-char *dec_to_oct(unsigned int start_number)
+int dec_to_oct(unsigned int start_number)
 {
     int hex = 8;
     int r = 0;
     char *quotient = malloc(16);
     char *digits = "01234567";
     int i = 0;
+    int count = 0;
 
     for (int i = 0; i < 15; quotient[i] = '\0')
         i = i + 1;
@@ -26,7 +27,7 @@ char *dec_to_oct(unsigned int start_number)
         start_number = start_number / hex;
     }
     my_revstr(quotient);
-    my_putstr(quotient);
+    count = my_putstr(quotient);
     free(quotient);
-    return 0;
+    return count;
 }

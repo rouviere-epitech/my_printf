@@ -90,11 +90,11 @@ static int verif_print_pos(double entry, char *str2)
     po = where_is_my_dot(entry);
     if (entry > 0) {
         my_putchar('0');
-        my_put_nbr(po - 1);
+        my_put_nbr(po - 1, 0);
     }
     if (entry < 0) {
         my_putchar('0');
-        my_put_nbr(po - 2);
+        my_put_nbr(po - 2, 0);
     }
     return 0;
 }
@@ -110,15 +110,15 @@ static int verif_print_neg(double entry, char *str2)
     }
     my_putchar('0');
     if (before_dot == 0) {
-        my_put_nbr(ne);
+        my_put_nbr(ne, 0);
         return 0;
     }
     if (entry > 0) {
-        my_put_nbr(ne + 1);
+        my_put_nbr(ne + 1, 0);
     } else if (before_dot < 0) {
-        my_put_nbr(ne + 2);
+        my_put_nbr(ne + 2, 0);
     } else {
-        my_put_nbr(ne);
+        my_put_nbr(ne, 0);
     }
     return 0;
 }
@@ -156,21 +156,22 @@ static int my_science_number_part1(double entry, int pos_or_neg)
     return 0;
 }
 
-int my_science_number_part2(double entry)
+int my_science_number(double entry)
 {
     char *str2 = malloc(64);
     char *str_clean = malloc(64);
     int new_int = my_float_to_int(entry);
     int pos_or_neg = entry;
+    int count = 0;
 
     for (int j= 0; j < 63; str2[j] = '\0')
         j = j + 1;
     if (entry == 0){
-        my_putstr("0.000000e+00");
+        count = my_putstr("0.000000e+00");
         return 0;
     }
     if (entry == -0){
-        my_putstr("0.000000e+00");
+        count = my_putstr("0.000000e+00");
         return 0;
     }
     my_science_number_part1(entry, pos_or_neg);

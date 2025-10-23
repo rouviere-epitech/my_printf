@@ -7,9 +7,9 @@
 
 #ifndef MYL
     #define MYL
-void my_putchar(char c);
+int my_putchar(char c);
 int my_isneg(int nb);
-int my_put_nbr(int nb);
+int my_put_nbr(int nb, int count);
 void my_swap(int *a, int *b);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
@@ -42,4 +42,9 @@ char *my_int_to_str(int n, char *str2, int *i);
 int my_science_number(double n);
 int pourcent_f(double n);
 unsigned int my_float_to_int(double x);
+int my_put_unsign(unsigned int n, int count);
+int my_science_number_part2(double entry);
+int dec_to_hex_low(unsigned int start_number);
+int dec_to_hex_upp(unsigned int start_number);
+int dec_to_oct(unsigned int start_number);
 #endif /* MY */

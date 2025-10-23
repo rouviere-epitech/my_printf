@@ -8,8 +8,10 @@
 
 int my_putstr(char const *str)
 {
+    int count = 0;
+
     for (int i = 0; str[i] != '\0'; i++){
-        my_putchar(str[i]);
+        count += my_putchar(str[i]);
     }
-    return (0);
+    return count;
 }

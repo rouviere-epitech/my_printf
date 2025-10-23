@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int where_is_my_dot(double entry)
+int where_is_my_DOT(double entry)
 {
     int i = 0;
     int bfr_dot = entry;
@@ -22,7 +22,7 @@ int where_is_my_dot(double entry)
     return bfr_dot;
 }
 
-int does_it_start_by_a_zero(double entry)
+int does_it_start_by_a_ZERO(double entry)
 {
     int bfr_dot = entry;
     int nb = 0;
@@ -35,7 +35,7 @@ int does_it_start_by_a_zero(double entry)
     return nb;
 }
 
-char *rmv_unwanted(double entry, char *str2)
+char *RMV_unwanted(double entry, char *str2)
 {
     char *str_clean = malloc(sizeof(char *) * 100);
     int z = 0;
@@ -87,14 +87,14 @@ static int verif_print_pos(double entry, char *str2)
     int bfr_dot = entry;
     int po = 0;
 
-    po = where_is_my_dot(entry);
+    po = where_is_my_DOT(entry);
     if (entry > 0) {
         my_putchar('0');
-        my_put_nbr(po - 1);
+        my_put_nbr(po - 1, 0);
     }
     if (entry < 0) {
         my_putchar('0');
-        my_put_nbr(po - 2);
+        my_put_nbr(po - 2, 0);
     }
     return 0;
 }
@@ -104,21 +104,21 @@ static int verif_print_neg(double entry, char *str2)
     int before_dot = entry;
     int ne = 0;
 
-    ne = does_it_start_by_a_zero(entry);
+    ne = does_it_start_by_a_ZERO(entry);
     if (entry < 0){
         ne = ne * 1;
     }
     my_putchar('0');
     if (before_dot == 0) {
-        my_put_nbr(ne);
+        my_put_nbr(ne, 0);
         return 0;
     }
     if (entry > 0) {
-        my_put_nbr(ne + 1);
+        my_put_nbr(ne + 1, 0);
     } else if (before_dot < 0) {
-        my_put_nbr(ne + 2);
+        my_put_nbr(ne + 2, 0);
     } else {
-        my_put_nbr(ne);
+        my_put_nbr(ne, 0);
     }
     return 0;
 }
@@ -149,7 +149,7 @@ static int my_science_number_part1(double entry, int pos_or_neg)
     my_int_to_str(new_int, str2, &i);
     if (entry < 0)
         my_putchar('-');
-    str2 = rmv_unwanted(new_int, str2);
+    str2 = RMV_unwanted(new_int, str2);
     start_and_middle(new_int, entry, str2);
     mas_o_menos(entry, pos_or_neg, str2);
     free(str2);

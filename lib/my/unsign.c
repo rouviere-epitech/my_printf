@@ -12,11 +12,6 @@ int my_put_unsign(unsigned int nb, int count)
 {
     long n = nb;
 
-    if (n < 0){
-        my_putchar('-');
-        n = -n;
-        count += 1;
-    }
     if (n >= 10){
         count += my_put_unsign(n / 10, 0);
     }
@@ -24,9 +19,3 @@ int my_put_unsign(unsigned int nb, int count)
     count += 1;
     return count;
 }
-
-// unsigned int unsign(unsigned int n)
-// {
-//     my_put_unsign(n);
-//     return 0;
-// }

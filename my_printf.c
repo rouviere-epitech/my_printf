@@ -12,9 +12,8 @@ int type(const char *format, int i, va_list list, int compteur)
 {
     if (format[i + 1] == 'i')
         compteur += my_put_nbr(va_arg(list, int), 0);
-    if (format[i + 1] == 'c') {
+    if (format[i + 1] == 'c')
         compteur += my_putchar(va_arg(list, int));
-    }
     if (format[i + 1] == 's')
         compteur += my_putstr(va_arg(list, char *));
     if (format[i + 1] == 'd')

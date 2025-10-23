@@ -51,7 +51,7 @@ OBJ		= 	$(SRC:.c=.o)
 
 NAME	=	libmy.a
 
-CC 		= 	clang
+CC 		= 	gcc -g3
 
 TEST 	=	unit_tests
 

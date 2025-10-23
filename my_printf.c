@@ -8,20 +8,8 @@
 #include <stdarg.h>
 #include "include/my.h"
 
-int type(const char *format, int i, va_list list, int compteur)
+int second_type(const char *format, int i, va_list list, int compteur)
 {
-    if (format[i + 1] == 'i')
-        compteur += my_put_nbr(va_arg(list, int), 0);
-    if (format[i + 1] == 'c')
-        compteur += my_putchar(va_arg(list, int));
-    if (format[i + 1] == 's')
-        compteur += my_putstr(va_arg(list, char *));
-    if (format[i + 1] == 'd')
-        compteur += my_put_nbr(va_arg(list, int), 0);
-    if (format[i + 1] == 'e')
-        my_science_number(va_arg(list, double));
-    if (format[i + 1] == 'E')
-        my_science_number_part2(va_arg(list, double));
     if (format[i + 1] == 'f')
         compteur += pourcent_f(va_arg(list, double));
     if (format[i + 1] == 'u')
@@ -37,6 +25,23 @@ int type(const char *format, int i, va_list list, int compteur)
     return compteur;
 }
 
+int type(const char *format, int i, va_list list, int compteur)
+{
+    if (format[i + 1] == 'i')
+        compteur += my_put_nbr(va_arg(list, int), 0);
+    if (format[i + 1] == 'c')
+        compteur += my_putchar(va_arg(list, int));
+    if (format[i + 1] == 's')
+        compteur += my_putstr(va_arg(list, char *));
+    if (format[i + 1] == 'd')
+        compteur += my_put_nbr(va_arg(list, int), 0);
+    if (format[i + 1] == 'e')
+        my_science_number(va_arg(list, double));
+    if (format[i + 1] == 'E')
+        my_science_number_part2(va_arg(list, double));
+    return compteur;
+}
+
 int my_printf(const char *format, ...)
 {
     va_list list;
@@ -46,6 +51,7 @@ int my_printf(const char *format, ...)
     for (int i = 0; format[i] != '\0'; i++) {
         if (format[i] == '%') {
             compteur = type(format, i, list, compteur);
+            compteur = second_type(format, i, list, compteur);
             i++;
         } else {
             my_putchar(format[i]);

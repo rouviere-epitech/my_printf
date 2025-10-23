@@ -39,7 +39,11 @@ SRC	=	lib/my/my_compute_power_rec.c \
 		lib/my/my_int_to_str.c \
 		lib/my/my_science_number.c \
 		lib/my/pourcent_f.c \
-		lib/my/my_float_to_int.c 
+		lib/my/my_float_to_int.c \
+		lib/my/unsign.c \
+		lib/my/my_science_number_caps.c \
+		lib/my/my_dec_to_hex_lowercase.c \
+		lib/my/my_dec_to_hex_uppcase.c
 
 
 OBJ		= 	$(SRC:.c=.o)
@@ -68,7 +72,7 @@ re: 		fclean all
 
 unit_tests: fclean $(NAME)
 		rm -f unit_tests || rm -f *.gcda || rm -f unit_tests *.gcno
-		$(CC) -o $(TEST) *.c tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
+		$(CC) -o $(TEST) *.c lib/my/my_dec_to_hex_uppcase.c lib/my/my_dec_to_hex_lowercase.c lib/my/my_science_number.c lib/my/my_science_number_caps.c lib/my/pourcent_f.c tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
 
 tests_run:	unit_tests
 		./unit_tests

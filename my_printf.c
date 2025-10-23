@@ -8,68 +8,51 @@
 #include <stdarg.h>
 #include "include/my.h"
 
-void type(const char *format, int i, va_list list)
+int type(const char *format, int i, va_list list, int compteur)
 {
     if (format[i + 1] == 'i')
-        my_put_nbr(va_arg(list, int));
-    if (format[i + 1] == 'c')
-        my_putchar(va_arg(list, int));
+        compteur += my_put_nbr(va_arg(list, int), 0);
+    if (format[i + 1] == 'c') {
+        compteur += my_putchar(va_arg(list, int));
+    }
     if (format[i + 1] == 's')
-        my_putstr(va_arg(list, char *));
+        compteur += my_putstr(va_arg(list, char *));
     if (format[i + 1] == 'd')
-        my_put_nbr(va_arg(list, int));
+        compteur += my_put_nbr(va_arg(list, int), 0);
     if (format[i + 1] == 'e')
         my_science_number(va_arg(list, double));
+    if (format[i + 1] == 'E')
+        my_science_number_part2(va_arg(list, double));
     if (format[i + 1] == 'f')
-        pourcent_f(va_arg(list, double));
+        compteur += pourcent_f(va_arg(list, double));
+    if (format[i + 1] == 'u')
+        compteur += my_put_unsign(va_arg(list, unsigned int), 0);
+    if (format[i + 1] == 'x')
+        compteur += dec_to_hex_low(va_arg(list, unsigned int));
+    if (format[i + 1] == 'X')
+        compteur += dec_to_hex_upp(va_arg(list, unsigned int));
+    if (format[i + 1] == 'o')
+        compteur += dec_to_oct(va_arg(list, unsigned int));
     if (format[i + 1] == '%')
-        my_putchar('%');
+        compteur += my_putchar('%');
+    return compteur;
 }
 
 int my_printf(const char *format, ...)
 {
     va_list list;
+    int compteur = 0;
 
     va_start(list, format);
     for (int i = 0; format[i] != '\0'; i++) {
         if (format[i] == '%') {
-            type(format, i, list);
+            compteur = type(format, i, list, compteur);
             i++;
         } else {
             my_putchar(format[i]);
+            compteur += 1;
         }
     }
     va_end(list);
-    return 0;
+    return compteur;
 }
-
-
-// int main(void)
-// {
-//     double a = 1;
-//     double b = 12;
-//     double c = 123;
-//     double d = 1234;
-//     double e = 12345;
-//     double f = 12.3;
-//     double g = 12.3456;
-//     double h = 12.345678;
-
-//     my_printf("%f\n", a);
-//     my_printf("%f\n", b);
-//     my_printf("%f\n", c);
-//     my_printf("%f\n", d);
-//     my_printf("%f\n", e);
-//     my_printf("%f\n", f);
-//     my_printf("%f\n", g);
-//     my_printf("%f\n", h);
-//     printf("\n%f\n", a);
-//     printf("%f\n", b);
-//     printf("%f\n", c);
-//     printf("%f\n", d);
-//     printf("%f\n", e);
-//     printf("%f\n", f);
-//     printf("%f\n", g);
-//     printf("%f\n", h);
-//     return 0;
-// }

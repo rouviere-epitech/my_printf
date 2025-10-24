@@ -54,7 +54,7 @@ fclean:		clean
 re: 		fclean all
 
 unit_tests: fclean $(NAME)
-		gcc -g3 -o $(TEST) *.c $(TEMP) tests/test_my_printf.c lib/libmy.a --coverage -lcriterion
+		gcc -g3 -o $(TEST) *.c $(TEMP) tests/test_my_printf.c lib/my/libmy.a --coverage -lcriterion
 
 tests_run:	unit_tests
 		./unit_tests

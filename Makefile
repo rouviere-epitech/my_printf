@@ -20,7 +20,8 @@ SRC	=	lib/my/my_dec_to_hex_lowercase.c \
 		lib/my/pourcent_f.c \
 		lib/my/unsign.c \
 		lib/my/my_printf.c \
-		lib/my/my_dec_to_hex_lowercase_for_p.c
+		lib/my/my_dec_to_hex_lowercase_for_p.c \
+		lib/my/my_pointer_adress.c
 
 OBJ		= 	$(SRC:.c=.o)
 

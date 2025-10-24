@@ -23,7 +23,7 @@ SRC	=	lib/my/my_dec_to_hex_lowercase.c \
 
 OBJ		= 	$(SRC:.c=.o)
 
-CC 		=	clang 	
+CC 		=	epiclang 	
 
 NAME	=	libmy.a
 

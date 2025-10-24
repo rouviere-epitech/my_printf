@@ -20,6 +20,8 @@ int second_type(const char *format, int i, va_list list)
         return dec_to_hex_upp(va_arg(list, unsigned int));
     if (format[i + 1] == 'o')
         return dec_to_oct(va_arg(list, unsigned int));
+    if (format[i + 1] == 'p')
+        return my_pointer_adress(va_arg(list, void *));
     if (format[i + 1] == '%')
         return my_putchar('%');
     return 0;

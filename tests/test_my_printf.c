@@ -175,6 +175,22 @@ Test(test_notation_sci01, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("%e = '1.e-05'");
 }
 
+Test(test_notation_sci01567, simple_string, .init = redirect_all_std)
+{
+    double n = 00000.00001;
+
+    my_printf("%%e = '%e'", n);
+    cr_assert_stdout_eq_str("%e = '1.e-05'");
+}
+
+Test(test_notation_sci0561567, simple_string, .init = redirect_all_std)
+{
+    double n = -00000.00001;
+
+    my_printf("%%e = '%e'", n);
+    cr_assert_stdout_eq_str("%e = '-1.e-05'");
+}
+
 Test(test_notation_sci2, simple_string, .init = redirect_all_std)
 {
     double n = -43951789;
@@ -265,6 +281,54 @@ Test(test_notation_SCI, simple_string, .init = redirect_all_std)
 
     my_printf("%%E = '%E'", n);
     cr_assert_stdout_eq_str("%E = '4.3951789E+07'");
+}
+
+Test(test_notation_SC456789I, simple_string, .init = redirect_all_std)
+{
+    double n = -40395.1789;
+
+    my_printf("%d", my_printf("%%E = '%E' ", n));
+    cr_assert_stdout_eq_str("%E = '-4.03951789E+04' 23");
+}
+
+Test(test_notation_SC456786789I, simple_string, .init = redirect_all_std)
+{
+    double n = -000.00403951789;
+
+    my_printf("%d", my_printf("%%E = '%E' ", n));
+    cr_assert_stdout_eq_str("%E = '-4.03951789E-03' 23");
+}
+
+Test(test_notation_SC456784567896789I, simple_string, .init = redirect_all_std)
+{
+    double n = -999.9999999;
+
+    my_printf("%d", my_printf("%%E = '%E' ", n));
+    cr_assert_stdout_eq_str("%E = '-9.99999999E+02' 23");
+}
+
+Test(test_notation_SC456786756789I, simple_string, .init = redirect_all_std)
+{
+    double n = -0000.009999999;
+
+    my_printf("%d", my_printf("%%E = '%E' ", n));
+    cr_assert_stdout_eq_str("%E = '-9.999999E-03' 21");
+}
+
+Test(test_notation_SCI567, simple_string, .init = redirect_all_std)
+{
+    double n = -43951789;
+
+    my_printf("%%E = '%E'", n);
+    cr_assert_stdout_eq_str("%E = '-4.3951789E+07'");
+}
+
+Test(test_notation_sci07561567, simple_string, .init = redirect_all_std)
+{
+    double n = -00000.00001;
+
+    my_printf("%%E = '%E'", n);
+    cr_assert_stdout_eq_str("%E = '-1.E-05'");
 }
 
 Test(test_notation_SCI2, simple_string, .init = redirect_all_std)
@@ -566,4 +630,12 @@ Test(test_octal3, simple_string, .init = redirect_all_std)
 
     my_printf("%%o = '%o'\n", n);
     cr_assert_stdout_eq_str("%o = '247523255'\n");
+}
+
+Test(test_octal3456789, simple_string, .init = redirect_all_std)
+{
+    char *mao = NULL;
+
+    my_printf("%d", my_printf("%p ", mao));
+    cr_assert_stdout_eq_str("(nil) 6");
 }

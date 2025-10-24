@@ -8,38 +8,50 @@
 #include <stdarg.h>
 #include "my.h"
 
-int second_type(const char *format, int i, va_list list, int compteur)
+int second_type(const char *format, int i, va_list list)
 {
     if (format[i + 1] == 'f')
-        compteur += pourcent_f(va_arg(list, double));
+        return pourcent_f(va_arg(list, double));
     if (format[i + 1] == 'u')
-        compteur += my_put_unsign(va_arg(list, unsigned int), 0);
+        return my_put_unsign(va_arg(list, unsigned int), 0);
     if (format[i + 1] == 'x')
-        compteur += dec_to_hex_low(va_arg(list, unsigned int));
+        return dec_to_hex_low(va_arg(list, unsigned int));
     if (format[i + 1] == 'X')
-        compteur += dec_to_hex_upp(va_arg(list, unsigned int));
+        return dec_to_hex_upp(va_arg(list, unsigned int));
     if (format[i + 1] == 'o')
-        compteur += dec_to_oct(va_arg(list, unsigned int));
+        return dec_to_oct(va_arg(list, unsigned int));
     if (format[i + 1] == '%')
-        compteur += my_putchar('%');
-    return compteur;
+        return my_putchar('%');
+    return 0;
 }
 
-int type(const char *format, int i, va_list list, int compteur)
+int type(const char *format, int i, va_list list)
 {
     if (format[i + 1] == 'i')
-        compteur += my_put_nbr(va_arg(list, int), 0);
+        return my_put_nbr(va_arg(list, int), 0);
     if (format[i + 1] == 'c')
-        compteur += my_putchar(va_arg(list, int));
+        return my_putchar(va_arg(list, int));
     if (format[i + 1] == 's')
-        compteur += my_putstr(va_arg(list, char *));
+        return my_putstr(va_arg(list, char *));
     if (format[i + 1] == 'd')
-        compteur += my_put_nbr(va_arg(list, int), 0);
+        return my_put_nbr(va_arg(list, int), 0);
     if (format[i + 1] == 'e')
-        compteur += my_science_number(va_arg(list, double));
+        return my_science_number(va_arg(list, double));
     if (format[i + 1] == 'E')
-        compteur += my_science_number_part2(va_arg(list, double));
-    return compteur;
+        return my_science_number_part2(va_arg(list, double));
+    return 0;
+}
+
+int bad_parameter(const char *format, int i, va_list list, int count)
+{
+    int type_first_check = type(format, i, list);
+    int type_seconde_check = second_type(format, i, list);
+    int total = 0;
+
+    total = type_first_check + type_seconde_check;
+    if (total == 0)
+        return count + my_putchar('%');
+    return count + total;
 }
 
 int my_printf(const char *format, ...)
@@ -50,12 +62,10 @@ int my_printf(const char *format, ...)
     va_start(list, format);
     for (int i = 0; format[i] != '\0'; i++) {
         if (format[i] == '%') {
-            compteur = type(format, i, list, compteur);
-            compteur = second_type(format, i, list, compteur);
+            compteur = bad_parameter(format, i, list, compteur);
             i++;
         } else {
-            my_putchar(format[i]);
-            compteur += 1;
+            compteur += my_putchar(format[i]);
         }
     }
     va_end(list);

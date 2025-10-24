@@ -9,11 +9,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-int my_pointer_adress(void *str, int count)
+int my_pointer_adress(void *str)
 {
     unsigned long long int n = (unsigned long long)str;
+    int count = 0;
 
-    my_putstr("0x");
-    dec_to_hex_low(n);
-    return 0;
+    if (str == NULL)
+        return my_putstr("(nil)");
+    count = my_putstr("0x");
+    count = dec_to_hex_low_for_p(n, count);
+    return count;
 }

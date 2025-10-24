@@ -9,13 +9,15 @@
 #include <stdlib.h>
 #include <string.h>
 
-int dec_to_hex_low_for_p(unsigned long long start_number)
+int dec_to_hex_low_for_p(unsigned long long start_number, int count)
 {
     unsigned long long r = 0;
     char quotient[20];
     char *digits = "0123456789abcdef";
     int i = 0;
 
+    if (start_number == 0)
+        return count + my_putchar('0');
     while (start_number > 0) {
         r = start_number % 16;
         quotient[i] = digits[r];
@@ -27,6 +29,6 @@ int dec_to_hex_low_for_p(unsigned long long start_number)
         i++;
     }
     quotient[i] = '\0';
-    my_revstr(quotient);
-    return my_putstr(quotient);
+    count += my_putstr(my_revstr(quotient));
+    return count;
 }

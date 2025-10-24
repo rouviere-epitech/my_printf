@@ -20,6 +20,7 @@ unsigned int my_float_to_int(double x);
 int my_put_unsign(unsigned int n, int count);
 int my_science_number_part2(double entry);
 int dec_to_hex_low(unsigned int start_number);
+int dec_to_hex_low_for_p(unsigned long long start_number);
 int dec_to_hex_upp(unsigned int start_number);
 int dec_to_oct(unsigned int start_number);
 #endif /* MY */

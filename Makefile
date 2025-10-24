@@ -29,16 +29,6 @@ NAME	=	libmy.a
 
 TEST 	=	unit_tests
 
-TEMP	=	lib/my/my_int_to_str.c \
-			lib/my/my_science_number.c \
-			lib/my/pourcent_f.c \
-			lib/my/my_float_to_int.c \
-			lib/my/unsign.c \
-			lib/my/my_science_number_caps.c \
-			lib/my/my_dec_to_hex_lowercase.c \
-			lib/my/my_dec_to_hex_uppcase.c \
-			lib/my/my_dec_to_oct.c
-
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
@@ -54,7 +44,7 @@ fclean:		clean
 re: 		fclean all
 
 unit_tests: fclean $(NAME)
-		gcc -g3 -o $(TEST) *.c $(TEMP) tests/test_my_printf.c lib/my/libmy.a --coverage -lcriterion
+		gcc -g3 -o $(TEST) $(SRC) tests/test_my_printf.c lib/my/libmy.a --coverage -lcriterion
 
 tests_run:	unit_tests
 		./unit_tests

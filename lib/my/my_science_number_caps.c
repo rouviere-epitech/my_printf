@@ -4,7 +4,7 @@
 ** File description:
 ** task06 of day05
 */
-#include "../my/my.h"
+#include "my.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -59,7 +59,7 @@ char *rmv_unwanted_upp(double entry, char *str2)
     return str_clean;
 }
 
-static int start_and_middle(int entry, double n, char *str2)
+static int start_and_middle(int entry, double n, char *str2, int count)
 {
     int x = entry;
     int normal = n * 10;
@@ -68,38 +68,38 @@ static int start_and_middle(int entry, double n, char *str2)
     for (int w = 0; str2[w]; w++) {
         if (str2[w] == '-')
             w++;
-        my_putchar(str2[w]);
+        count += my_putchar(str2[w]);
         if (w == 1 && str2[0] == '-') {
-            my_putchar('.');
+            count += my_putchar('.');
         }
         if (w == 0) {
-            my_putchar('.');
+            count += my_putchar('.');
         }
         if (x == 0)
-            my_putchar('0');
+            count += my_putchar('0');
     }
-    my_putchar('E');
-    return 0;
+    count += my_putchar('E');
+    return count;
 }
 
-static int verif_print_pos(double entry, char *str2)
+static int verif_print_pos(double entry, char *str2, int count)
 {
     int bfr_dot = entry;
     int po = 0;
 
     po = where_is_my_dot_upp(entry);
     if (entry > 0) {
-        my_putchar('0');
-        my_put_nbr(po - 1, 0);
+        count += my_putchar('0');
+        count += my_put_nbr(po - 1, 0);
     }
     if (entry < 0) {
-        my_putchar('0');
-        my_put_nbr(po - 2, 0);
+        count += my_putchar('0');
+        count += my_put_nbr(po - 2, 0);
     }
-    return 0;
+    return count;
 }
 
-static int verif_print_neg(double entry, char *str2)
+static int verif_print_neg(double entry, char *str2, int count)
 {
     int before_dot = entry;
     int ne = 0;
@@ -108,32 +108,32 @@ static int verif_print_neg(double entry, char *str2)
     if (entry < 0){
         ne = ne * 1;
     }
-    my_putchar('0');
+    count += my_putchar('0');
     if (before_dot == 0) {
-        my_put_nbr(ne, 0);
-        return 0;
+        count += my_put_nbr(ne, 0);
+        return count;
     }
     if (entry > 0) {
-        my_put_nbr(ne + 1, 0);
+        count += my_put_nbr(ne + 1, 0);
     } else if (before_dot < 0) {
-        my_put_nbr(ne + 2, 0);
+        count += my_put_nbr(ne + 2, 0);
     } else {
-        my_put_nbr(ne, 0);
+        count += my_put_nbr(ne, 0);
     }
-    return 0;
+    return count;
 }
 
-static int mas_o_menos(double entry, int pos_or_neg, char *str2)
+static int mas_o_menos(double entry, int pos_or_neg, char *str2, int count)
 {
     if (pos_or_neg <= 0) {
-        my_putchar('-');
-        verif_print_neg(entry, str2);
+        count += my_putchar('-');
+        count = verif_print_neg(entry, str2, count);
     }
     if (pos_or_neg > 0){
-        my_putchar('+');
-        verif_print_pos(entry, str2);
+        count += my_putchar('+');
+        count = verif_print_pos(entry, str2, count);
     }
-    return 0;
+    return count;
 }
 
 static int my_science_number_part1(double entry, int pos_or_neg)
@@ -141,6 +141,7 @@ static int my_science_number_part1(double entry, int pos_or_neg)
     char *str2 = malloc(64);
     int new_int = my_float_to_int(entry);
     int i = 0;
+    int count = 0;
 
     for (int i = 0; i < 63; str2[i] = '\0')
         i = i + 1;
@@ -148,12 +149,12 @@ static int my_science_number_part1(double entry, int pos_or_neg)
         pos_or_neg = pos_or_neg * -1;
     my_int_to_str(new_int, str2, &i);
     if (entry < 0)
-        my_putchar('-');
+        count += my_putchar('-');
     str2 = rmv_unwanted_upp(new_int, str2);
-    start_and_middle(new_int, entry, str2);
-    mas_o_menos(entry, pos_or_neg, str2);
+    count = start_and_middle(new_int, entry, str2, count);
+    count = mas_o_menos(entry, pos_or_neg, str2, count);
     free(str2);
-    return 0;
+    return count;
 }
 
 int my_science_number_part2(double entry)
@@ -162,19 +163,20 @@ int my_science_number_part2(double entry)
     char *str_clean = malloc(64);
     int new_int = my_float_to_int(entry);
     int pos_or_neg = entry;
+    int count = 0;
 
     for (int j= 0; j < 63; str2[j] = '\0')
         j = j + 1;
     if (entry == 0){
-        my_putstr("0.000000e+00");
+        count = my_putstr("0.000000e+00");
         return 0;
     }
     if (entry == -0){
-        my_putstr("0.000000e+00");
+        count = my_putstr("0.000000e+00");
         return 0;
     }
-    my_science_number_part1(entry, pos_or_neg);
+    count = my_science_number_part1(entry, pos_or_neg);
     free(str2);
     free(str_clean);
-    return 0;
+    return count;
 }

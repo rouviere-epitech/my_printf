@@ -4,7 +4,7 @@
 ** File description:
 ** task07 of Day03
 */
-#include "../my/my.h"
+#include "my.h"
 #include <stdio.h>
 #include <stdlib.h>
 

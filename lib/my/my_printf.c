@@ -6,7 +6,7 @@
 */
 #include <stdio.h>
 #include <stdarg.h>
-#include "include/my.h"
+#include "my.h"
 
 int second_type(const char *format, int i, va_list list, int compteur)
 {
@@ -36,9 +36,9 @@ int type(const char *format, int i, va_list list, int compteur)
     if (format[i + 1] == 'd')
         compteur += my_put_nbr(va_arg(list, int), 0);
     if (format[i + 1] == 'e')
-        my_science_number(va_arg(list, double));
+        compteur += my_science_number(va_arg(list, double));
     if (format[i + 1] == 'E')
-        my_science_number_part2(va_arg(list, double));
+        compteur += my_science_number_part2(va_arg(list, double));
     return compteur;
 }
 

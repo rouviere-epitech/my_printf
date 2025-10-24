@@ -4,7 +4,7 @@
 ** File description:
 ** my_printf
 */
-#include "../my/my.h"
+#include "my.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

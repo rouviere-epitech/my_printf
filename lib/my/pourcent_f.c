@@ -27,7 +27,7 @@ static void fill_int_str(int n, char *str, int *pos)
     (*pos)++;
 }
 
-int head(char *left_string, char *right_string, double n, int temp)
+int head(char *left_string, char *right_string, int n)
 {
     int pos = 0;
     int negative = 0;
@@ -36,11 +36,11 @@ int head(char *left_string, char *right_string, double n, int temp)
         left_string[i] = '\0';
         right_string[i] = '\0';
     }
-    if (temp == 0) {
+    if (n == 0) {
         left_string[0] = '0';
         left_string[1] = '\0';
     } else {
-        fill_int_str(temp, left_string, &pos);
+        fill_int_str(n, left_string, &pos);
         left_string[pos] = '\0';
     }
     return negative;
@@ -61,25 +61,32 @@ void body(char *left_string, char *right_string, int negative, int nb)
     }
 }
 
+int counter(int count, char *left_string, char *right_string, int negative)
+{
+    count += my_strlen(left_string) + negative;
+    count += my_strlen(right_string);
+    return count;
+}
+
 int pourcent_f(double n)
 {
     char *left_string = malloc(sizeof(char) * 50);
     char *right_string = malloc(sizeof(char) * 50);
     int negative = 0;
-    int temp;
-    double decimal_part;
     int nb;
     int pos = 0;
     int count = 0;
 
+    if (n < 0) {
+        n = -n;
+        my_putchar('-');
+        count += 1;
+    }
     n += 0.0000005;
-    temp = n;
-    decimal_part = n - temp;
-    nb = (decimal_part * 1000000);
-    negative = head(left_string, right_string, n, temp);
+    nb = ((n - (int)n) * 1000000);
+    negative = head(left_string, right_string, (int)n);
     body(left_string, right_string, negative, nb);
-    count = my_strlen(left_string) + negative;
-    count += my_strlen(right_string);
+    count += counter(count, left_string, right_string, negative);
     free(left_string);
     free(right_string);
     return count + 1;

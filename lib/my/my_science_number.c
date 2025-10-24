@@ -157,24 +157,34 @@ static int my_science_number_part1(double entry, int pos_or_neg)
     return count;
 }
 
+int print_zero(int count, double entry)
+{
+    if (1 / -0.000000 == 1 / entry){
+        count = my_putstr("-0.000000e+00");
+        return count;
+    } else if (1 / 0.000000 == 1 / entry){
+        count = my_putstr("0.000000e+00");
+        return count;
+    }
+    return 0;
+}
+
 int my_science_number(double entry)
 {
     char *str2 = malloc(64);
     char *str_clean = malloc(64);
-    int new_int = my_float_to_int(entry);
+    int new_int = 0;
     int pos_or_neg = entry;
     int count = 0;
 
     for (int j= 0; j < 63; str2[j] = '\0')
         j = j + 1;
-    if (entry == 0){
-        count = my_putstr("0.000000e+00");
+    if (print_zero(count, entry) != 0) {
+        free(str2);
+        free(str_clean);
         return count;
     }
-    if (entry == -0){
-        count = my_putstr("0.000000e+00");
-        return count;
-    }
+    new_int = my_float_to_int(entry);
     count = my_science_number_part1(entry, pos_or_neg);
     free(str2);
     free(str_clean);

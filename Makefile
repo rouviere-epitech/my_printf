@@ -33,7 +33,6 @@ all:	$(NAME)
 
 $(NAME):	$(OBJ)
 		ar rc lib/my/$(NAME) $(OBJ)
-		cp lib/my/my.h include
 
 clean:
 		rm -f $(OBJ)
@@ -44,12 +43,14 @@ fclean:		clean
 re: 		fclean all
 
 unit_tests: fclean $(NAME)
-		gcc -g3 -o $(TEST) $(SRC) tests/test_my_printf.c lib/my/libmy.a --coverage -lcriterion
+		$(CC) -o $(TEST) $(SRC) tests/test_my_printf.c lib/my/libmy.a --coverage -lcriterion
 
 tests_run:	unit_tests
 		./unit_tests
 
-gcovr: tests_run
+gcovr: fclean $(NAME)
+		gcc -g3 -o $(TEST) $(SRC) tests/test_my_printf.c lib/my/libmy.a --coverage -lcriterion
+		./unit_tests
 		gcovr
 
 mr_clean:

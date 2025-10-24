@@ -149,6 +149,12 @@ Test(test_temp5, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str(":c   test9\n");
 }
 
+Test(test_temp4567, simple_string, .init = redirect_all_std)
+{
+    my_printf("%d", my_printf("%t test : "));
+    cr_assert_stdout_eq_str("% test : 9");
+}
+
 //_____________________________________________________________________________
 
 // Test %e
@@ -379,6 +385,12 @@ Test(test_hex_min1, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("29ea6ad7");
 }
 
+Test(test_temp001, simple_string, .init = redirect_all_std)
+{
+    my_printf("%x", my_printf("%xms     ", 0));
+    cr_assert_stdout_eq_str("0ms     8");
+}
+
 //_____________________________________________________________________________
 
 // Test %X
@@ -397,6 +409,12 @@ Test(test_hex_min2, simple_string, .init = redirect_all_std)
 
     my_printf("%d", my_printf("%X", $n));
     cr_assert_stdout_eq_str("29EA6AD7");
+}
+
+Test(test_temp0001, simple_string, .init = redirect_all_std)
+{
+    my_printf("%X", my_printf("%Xms     ", 0));
+    cr_assert_stdout_eq_str("0ms     8");
 }
 
 //_____________________________________________________________________________
@@ -522,25 +540,30 @@ Test(test_temp16, simple_string, .init = redirect_all_std)
 
 Test(test_octal, simple_string, .init = redirect_all_std)
 {
-    int $n = 43951789;
+    int n = 43951789;
 
-    my_printf("%%o = '%o'\n", $n);
+    my_printf("%%o = '%o'\n", n);
     cr_assert_stdout_eq_str("%o = '247523255'\n");
 }
 
 Test(test_octal2, simple_string, .init = redirect_all_std)
 {
-    int $n = 43951789;
+    int n = 43951789;
 
-    my_printf("%d\n", my_printf("%o ", $n));
+    my_printf("%d\n", my_printf("%o ", n));
     cr_assert_stdout_eq_str("247523255 10\n");
 }
 
+Test(test_temp01, simple_string, .init = redirect_all_std)
+{
+    my_printf("%d", my_printf("%oms     ", 0));
+    cr_assert_stdout_eq_str("0ms     8");
+}
 
 Test(test_octal3, simple_string, .init = redirect_all_std)
 {
-    int $n = 43951789;
+    int n = 43951789;
 
-    my_printf("%%o = '%o'\n", $n);
+    my_printf("%%o = '%o'\n", n);
     cr_assert_stdout_eq_str("%o = '247523255'\n");
 }

@@ -175,11 +175,11 @@ int my_science_number_part2(double entry)
     char *str_clean = malloc(64);
     int new_int = 0;
     int pos_or_neg = entry;
-    int count = 0;
+    int count = print_zero_upp(count, entry);
 
     for (int j= 0; j < 63; str2[j] = '\0')
         j = j + 1;
-    if (print_zero_upp(count, entry) != 0) {
+    if (count != 0) {
         free(str2);
         free(str_clean);
         return count;

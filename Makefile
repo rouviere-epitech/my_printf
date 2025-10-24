@@ -33,12 +33,14 @@ all:	$(NAME)
 
 $(NAME):	$(OBJ)
 		ar rc lib/my/$(NAME) $(OBJ)
+		cp lib/my/$(NAME) $(NAME)
 
 clean:
 		rm -f $(OBJ)
 
 fclean:		clean
 		rm -f lib/my/$(NAME)
+		rm -f $(NAME)
 
 re: 		fclean all
 

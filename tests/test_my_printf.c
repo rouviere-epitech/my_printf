@@ -161,6 +161,14 @@ Test(test_notation_sci, simple_string, .init = redirect_all_std)
     cr_assert_stdout_eq_str("%e = '4.3951789e+07'");
 }
 
+Test(test_notation_sci01, simple_string, .init = redirect_all_std)
+{
+    double n = 00.00001;
+
+    my_printf("%%e = '%e'", n);
+    cr_assert_stdout_eq_str("%e = '1.e-05'");
+}
+
 Test(test_notation_sci2, simple_string, .init = redirect_all_std)
 {
     double n = -43951789;
@@ -223,6 +231,22 @@ Test(test_notation_sci9, simple_string, .init = redirect_all_std)
 
     my_printf("%d", my_printf("%e ", n));
     cr_assert_stdout_eq_str("3.e+00 7");
+}
+
+Test(test_notation_scieyui, simple_string, .init = redirect_all_std)
+{
+    double n = 0;
+
+    my_printf("%%e = '%e'", n);
+    cr_assert_stdout_eq_str("%e = '0.000000e+00'");
+}
+
+Test(test_notation_sciefghrtyujk, simple_string, .init = redirect_all_std)
+{
+    double n = -0;
+
+    my_printf("%%e = '%e'", n);
+    cr_assert_stdout_eq_str("%e = '0.000000e+00'");
 }
 
 //_____________________________________________________________________________
@@ -291,6 +315,22 @@ Test(test_notation_sci10, simple_string, .init = redirect_all_std)
 
     my_printf("%d", my_printf("%E ", n));
     cr_assert_stdout_eq_str("3.E+00 7");
+}
+
+Test(test_notation_scieyuiy, simple_string, .init = redirect_all_std)
+{
+    double n = 0;
+
+    my_printf("%%E = '%E'", n);
+    cr_assert_stdout_eq_str("%E = '0.000000E+00'");
+}
+
+Test(test_notation_sciefghrtyujrrrk, simple_string, .init = redirect_all_std)
+{
+    double n = -0;
+
+    my_printf("%%E = '%E'", n);
+    cr_assert_stdout_eq_str("%E = '0.000000E+00'");
 }
 
 //_____________________________________________________________________________
@@ -504,23 +544,3 @@ Test(test_octal3, simple_string, .init = redirect_all_std)
     my_printf("%%o = '%o'\n", $n);
     cr_assert_stdout_eq_str("%o = '247523255'\n");
 }
-
-//_____________________________________________________________________________
-
-// Test restant à faire
-
-// Test(test_notation_sci9, simple_string, .init = redirect_all_std)
-// {
-//     double n = 0;
-
-//     my_printf("%%e = '%e'", n);
-//     cr_assert_stdout_eq_str("%e = '0.000000e+00'");
-// }
-
-// Test(test_notation_sci11, simple_string, .init = redirect_all_std)
-// {
-//     double n = 0;
-
-//     my_printf("%%e = '%E'", n);
-//     cr_assert_stdout_eq_str("%e = '0.000000E+00'");
-// }
